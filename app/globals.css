@@ -60,6 +60,26 @@ html {
   min-height: 100vh;
   min-height: 100lvh;
 }
+/* At the top of the page, iOS Safari paints the status-bar strip and the strip under its floating bar in a solid
+   colour taken from the page (the page colour here), and never shows page content there. On touch devices the
+   intro video fades into that colour at both edges, so the strips read as part of the design, not a hard cut. */
+.hero-edge-fade {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .hero-edge-fade {
+    display: block;
+    background:
+      linear-gradient(to bottom, var(--bg) 0, var(--bg) var(--safe-top), rgb(14 15 16 / 0) calc(var(--safe-top) + 150px)),
+      linear-gradient(
+        to top,
+        var(--bg) 0,
+        var(--bg) var(--safe-bottom),
+        rgb(14 15 16 / 0.6) calc(var(--safe-bottom) + 70px),
+        rgb(14 15 16 / 0) calc(var(--safe-bottom) + 220px)
+      );
+  }
+}
 .screen-full-pad {
   padding-bottom: max(20px, env(safe-area-inset-bottom));
   padding-bottom: calc(100lvh - 100svh + max(20px, env(safe-area-inset-bottom)));
