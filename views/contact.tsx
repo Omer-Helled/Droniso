@@ -26,7 +26,7 @@ export function ContactView({ locale }: { locale: Locale }) {
       <JsonLd data={[businessJsonLd(locale), breadcrumbJsonLd([{ name: t.nav.homeCrumb, href: localePath(locale, "/") }, ...crumbs])]} />
       <section aria-labelledby="contact-page-title" className="screen-min relative isolate">
         <AmbientVideo pauseLabel={t.hero.pause} playLabel={t.hero.play} />
-        <div className="container-x pb-20 pt-[calc(var(--header-h)+clamp(40px,7vw,96px))]">
+        <div className="container-x pb-20 pt-[calc(var(--header-total)+clamp(40px,7vw,96px))]">
           <nav aria-label="Breadcrumb">
             <ol className="flex items-center gap-2 text-[0.8125rem] text-text/60">
               <li>

@@ -93,10 +93,16 @@ export function Header({ homeHref, homeLabel, nav, contact, langSwitch, menuLabe
 
   return (
     <>
+      {/* Behind the iPhone status bar (0px tall elsewhere): page colour once past the intro video, so text scrolling up
+          never runs under the clock, even while the header is hidden; transparent over the video */}
+      <div
+        aria-hidden
+        className={`pointer-events-none fixed inset-x-0 top-0 z-40 h-[var(--safe-top)] transition-colors duration-500 ${solid ? "bg-bg/95" : "bg-transparent"}`}
+      />
       <header
         // Keyboard users tabbing into a hidden header bring it back
         onFocusCapture={() => setHidden(false)}
-        className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-40 pt-[var(--safe-top)] transition-[transform,background-color,border-color] duration-500 ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         } ${solid ? "border-b border-line bg-bg/95" : "border-b border-transparent bg-transparent"}`}
       >
@@ -174,7 +180,7 @@ export function Header({ homeHref, homeLabel, nav, contact, langSwitch, menuLabe
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-bg p-0 text-text outline-none backdrop:bg-bg"
       >
         <div className="container-x flex min-h-full flex-col">
-          <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between">
+          <div className="mt-[var(--safe-top)] flex h-[var(--header-h)] shrink-0 items-center justify-between">
             <Link href={homeHref} onClick={closeMenu} aria-label={homeLabel}>
               <Logo className="h-11 w-auto" title="DronISO" />
             </Link>

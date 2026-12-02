@@ -7,7 +7,7 @@ export function NotFoundView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   return (
     <Chrome locale={locale} path="/404">
-      <section className="container-x flex min-h-[80svh] flex-col justify-center pb-20 pt-[calc(var(--header-h)+48px)]">
+      <section className="container-x flex min-h-[80svh] flex-col justify-center pb-20 pt-[calc(var(--header-total)+48px)]">
         <p className="telemetry !text-[0.75rem]">ERR 404 · NO SIGNAL</p>
         <h1 className="mt-6 text-[clamp(2.6rem,8vw,7rem)] font-light leading-none">{t.notFound.title}</h1>
         <p className="mt-6 max-w-[44ch] text-lg text-text/75">{t.notFound.body}</p>

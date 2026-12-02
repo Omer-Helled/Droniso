@@ -161,7 +161,7 @@ export function Lightbox({ items, index, onClose, labels, dir }: Props) {
             })}
           </div>
 
-          <div className="pointer-events-none fixed inset-x-0 top-0 flex items-center justify-between px-3 py-3 sm:px-6">
+          <div className="pointer-events-none fixed inset-x-0 top-[var(--safe-top)] flex items-center justify-between px-3 py-3 sm:px-6">
             <span className="font-mono text-[0.75rem] text-white/75" dir="ltr" aria-label={fmt(labels.of, { i: current + 1, n: items.length })}>
               {current + 1} / {items.length}
             </span>
@@ -298,7 +298,7 @@ function PanoramaView({ item, labels, onClose }: { item: ClientItem; labels: Lig
         </div>
       </div>
 
-      <div className="pointer-events-none fixed inset-x-0 top-0 flex items-center justify-end px-3 py-3 sm:px-6">
+      <div className="pointer-events-none fixed inset-x-0 top-[var(--safe-top)] flex items-center justify-end px-3 py-3 sm:px-6">
         <button
           type="button"
           // detail is 0 when the button was pressed with the keyboard
