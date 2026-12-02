@@ -15,6 +15,12 @@
   --accent-deep: #3b70ab;
   --gutter: clamp(16px, 4vw, 48px);
   --header-h: 72px;
+  /* Areas covered by the iPhone's status bar / home indicator (0 elsewhere). The page is drawn under them
+     (viewport-fit=cover), so anything that must stay visible is pushed clear by these amounts. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Space taken by the fixed header, status bar included */
+  --header-total: calc(var(--header-h) + var(--safe-top));
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: dark;
 }
@@ -68,7 +74,7 @@ select {
 /* In-page links (#faq, #main) stop below the fixed header. Set on the targets rather than as
    scroll-padding on <html>, which made Next.js think a freshly opened page was scrolled out of view. */
 [id] {
-  scroll-margin-top: var(--header-h);
+  scroll-margin-top: var(--header-total);
 }
 
 body {
@@ -114,7 +120,9 @@ body {
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* In landscape the notch takes one side: keep content clear of it */
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 /* Small monospaced "telemetry" text */
@@ -430,8 +438,8 @@ dialog.lightbox[open] {
   display: none;
 }
 .lb-slide {
-  --lb-top: 64px;
-  --lb-bottom: 96px;
+  --lb-top: calc(64px + var(--safe-top));
+  --lb-bottom: calc(96px + var(--safe-bottom));
   flex: 0 0 100%;
   scroll-snap-align: center;
   scroll-snap-stop: always;
@@ -441,8 +449,8 @@ dialog.lightbox[open] {
 }
 @media (min-width: 768px) {
   .lb-slide {
-    --lb-top: 72px;
-    --lb-bottom: 104px;
+    --lb-top: calc(72px + var(--safe-top));
+    --lb-bottom: calc(104px + var(--safe-bottom));
     padding-inline: 88px;
   }
 }

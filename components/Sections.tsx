@@ -47,7 +47,7 @@ export function PageHeader({
 }) {
   const t = getDictionary(locale);
   return (
-    <header className="container-x pt-[calc(var(--header-h)+clamp(40px,7vw,104px))]">
+    <header className="container-x pt-[calc(var(--header-total)+clamp(40px,7vw,104px))]">
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-muted">
           <li>
@@ -173,7 +173,7 @@ export function Services({
           })}
         </ol>
         <div
-          className="services-preview relative hidden aspect-[4/5] self-start lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:col-span-5 lg:col-start-8 lg:block"
+          className="services-preview relative hidden aspect-[4/5] self-start lg:sticky lg:top-[calc(var(--header-total)+1.5rem)] lg:col-span-5 lg:col-start-8 lg:block"
           aria-hidden
         >
           {covers.map((cover, i) => (

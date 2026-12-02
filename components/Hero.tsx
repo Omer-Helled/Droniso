@@ -121,7 +121,7 @@ export function Hero({ sub, ctaWork, ctaQuote, pauseLabel, playLabel, scrollLabe
       {/* Legibility scrim */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/15 to-black/10" />
 
-      <div className="viewfinder hidden sm:block" style={{ ["--vf-inset" as string]: "clamp(14px, 2.2vw, 28px)", top: "calc(var(--header-h) + 8px)" }} aria-hidden />
+      <div className="viewfinder hidden sm:block" style={{ ["--vf-inset" as string]: "clamp(14px, 2.2vw, 28px)", top: "calc(var(--header-total) + 8px)" }} aria-hidden />
 
       <div className="screen-full-pad container-x flex h-full flex-col justify-end">
         {/* The slogan is English in both languages, so it always reads and aligns left to right */}
